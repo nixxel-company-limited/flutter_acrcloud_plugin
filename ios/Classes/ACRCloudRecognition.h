@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "ACRCloudConfig.h"
+#import <ACRCloudiOSSDK/ACRCloudConfig.h>
 
 @interface ACRCloudRecognition : NSObject
 
@@ -59,6 +59,11 @@
 
 +(NSData*) resample_bit32:(char*)pcm
                       len:(unsigned)bytes
+               sampleRate:(unsigned)sampleRate
+                 nChannel:(short)nChannel
+                  isFloat:(bool)isFloat;
+
++(NSData*) resample_bit32:(NSData*)pcm
                sampleRate:(unsigned)sampleRate
                  nChannel:(short)nChannel
                   isFloat:(bool)isFloat;

@@ -16,12 +16,11 @@ A Flutter plugin for the ACRCloud music recognition API
   s.source_files = 'Classes/**/*'
   s.public_header_files = 'Classes/**/*.h'
   s.dependency 'Flutter'
-  s.platform = :ios, '8.0'
-  s.vendored_frameworks = 'Libs/ACRCloudSDK.xcframework'
+  s.platform = :ios, '12.0'
+  s.vendored_frameworks = 'Libs/ACRCloudiOSSDK.xcframework'
   s.frameworks = 'AudioToolbox', 'AVFoundation', 'Security'
   s.library = 'stdc++'
 
-  # Flutter.framework does not contain a i386 slice. Only x86_64 simulators are supported.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'VALID_ARCHS[sdk=iphonesimulator*]' => 'x86_64', 'ENABLE_BITCODE' => 'NO' }
+  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'ENABLE_BITCODE' => 'NO' }
   s.swift_version = '5.0'
 end

@@ -1,2 +1,1 @@
-#import "ACRCloudConfig.h"
-#import "ACRCloudRecognition.h"
+#import <ACRCloudiOSSDK/ACRCloudiOSSDK.h>
