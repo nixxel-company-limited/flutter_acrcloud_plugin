@@ -1,0 +1,63 @@
+{
+  "last_audit": "2026-04-14T09:04:13Z",
+  "git_commit": "543d6e120cde1d9a1f0ab271925de4965735dda1",
+  "categories": {
+    "pages-routing": {
+      "detected": true,
+      "pages": 0,
+      "screens": 1,
+      "routes": 1,
+      "layouts": 1,
+      "deep_links": 0
+    },
+    "state-data": {
+      "detected": false,
+      "skipped": true,
+      "reason": "No store, provider, Riverpod, BLoC, or query-layer files detected."
+    },
+    "design-system": {
+      "detected": true,
+      "components": 5,
+      "locales": 0,
+      "forms": 0,
+      "theme_library": "flutter-material"
+    },
+    "api-middleware": {
+      "detected": false,
+      "skipped": true,
+      "reason": "No backend routes, controllers, middleware, or HTTP API layer detected."
+    },
+    "data-layer": {
+      "detected": false,
+      "skipped": true,
+      "reason": "No database schema, migrations, ORM config, or cache layer detected."
+    },
+    "auth-security": {
+      "detected": false,
+      "skipped": true,
+      "reason": "No application auth or authorization layer detected; only platform permission handling exists."
+    },
+    "background-events": {
+      "detected": false,
+      "skipped": true,
+      "reason": "No queues, workers, scheduled jobs, or event processors detected."
+    },
+    "integrations-infra": {
+      "detected": true,
+      "integrations": 2,
+      "ci_workflows": 1,
+      "platform_targets": 2,
+      "vendored_sdk_locations": 2
+    }
+  },
+  "orphans": {
+    "orphan_pages": 0,
+    "orphan_state": 0,
+    "orphan_endpoints": 0,
+    "orphan_jobs": 0,
+    "notes": [
+      "Fingerprint utility methods are implemented but not surfaced in the example UI.",
+      "Native recognition flows depend on manual verification because CI only covers analysis and Dart tests."
+    ]
+  }
+}
