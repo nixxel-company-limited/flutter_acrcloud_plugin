@@ -77,8 +77,10 @@ public class SwiftFlutterAcrcloudPlugin: NSObject, FlutterPlugin {
         }
 
         let pcmData = Data(flutterPcmData.data)
+        let sampleRate = UInt32(args["sampleRate"] as? Int ?? 8000)
+        let channels = Int16(args["channels"] as? Int ?? 1)
 
-         if let fingerprintData = ACRCloudRecognition.get_fingerprint(pcmData) {
+         if let fingerprintData = ACRCloudRecognition.get_fingerprint(pcmData, sampleRate: sampleRate, nChannel: channels) {
             result(fingerprintData)
          } else {
             result(FlutterError(code: "FINGERPRINT_ERROR", message: "Failed to create fingerprint", details: nil))
