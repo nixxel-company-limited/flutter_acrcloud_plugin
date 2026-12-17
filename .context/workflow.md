@@ -6,17 +6,17 @@ Check this before changing automation or release metadata. The repo has light pr
 
 ## Branch Strategy
 - Default branch detected: `master`
-- No explicit branching policy or contribution guide was found in the repo.
+- Work goes into `develop` through pull requests.
 - Use normal Git safety practices and assume feature-branch workflow unless the user says otherwise.
 
 ## CI/CD Pipeline
 - Provider: GitHub Actions
 - Workflow file: `.github/workflows/dart.yml`
-- Triggers: pushes to `master`, pull requests targeting `master`
+- Triggers: pushes to `master` and `develop`, pull requests targeting either
 - Steps:
   - checkout
-  - setup Dart via pinned `dart-lang/setup-dart` commit
-  - `dart pub get`
+  - setup Flutter 3.35.4 via `subosito/flutter-action`
+  - `flutter pub get`
   - `dart analyze`
   - `flutter test`
 
@@ -32,5 +32,4 @@ Check this before changing automation or release metadata. The repo has light pr
 - No `.husky/`, pre-commit, or other local Git hook config was detected.
 
 ## Notes
-- CI installs Dart explicitly but does not show an explicit Flutter setup step; verify runner compatibility before relying on CI changes.
 - Release metadata spans both `pubspec.yaml` and `ios/flutter_acrcloud_plugin.podspec`; keep them aligned.

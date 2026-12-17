@@ -35,9 +35,9 @@ In order to get access to the microphone, you have to explicitly list the requir
 
 ## Usage
 
-1. Call `ACRCloud.setUp()` to provide your API key, API secret, and preferred host. `setUp()` takes an instance of `ACRCloudConfig`.
+1. Call `ACRCloud.setUp()` once to provide your API key, API secret, and preferred host. `setUp()` takes an instance of `ACRCloudConfig`. Calling it again replaces the earlier setup.
 2. When you want to recognize a song, call `ACRCloud.startSession()` to start a recording session. You will get an instance of `ACRCloudSession` that you can use to interact with the session.
-3. To get the current volume, you can use the `volume` property of `ACRCloudSession`. This is a `Stream` that is updated every time a new volume value is recoded.
+3. To get the current volume, you can use the `volumeStream` property of `ACRCloudSession`. This is a `Stream` that is updated every time a new volume value is recorded.
 4. To cancel a session, just call `cancel()` on the session.
 5. To get the result of a session, you can `await` the `result` property of the session. If the result is `null`, then the request was cancelled. Otherwise, you'll get an instance of `ACRCloudResponse` that contains all the information.
 

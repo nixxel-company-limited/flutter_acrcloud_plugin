@@ -28,7 +28,6 @@ class ExampleHomePage extends StatefulWidget {
 class _ExampleHomePageState extends State<ExampleHomePage> {
   String? _result;
   bool _isListening = false;
-  Stream<double>? _volumeStream;
 
   @override
   void initState() {
@@ -50,7 +49,6 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
       _result = null;
     });
     final session = ACRCloud.startSession();
-    _volumeStream = session.volumeStream;
     session.volumeStream.listen((volume) {
       // Optionally handle volume updates
     });

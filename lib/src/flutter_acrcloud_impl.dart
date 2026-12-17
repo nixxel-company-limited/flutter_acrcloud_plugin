@@ -60,8 +60,8 @@ class ACRCloud {
 
   /// Set up ACRCloud according to the [ACRCloudConfig] passed.
   ///
-  /// You only need to call this function once; subsequent calls will be
-  /// ignored.
+  /// You only need to call this function once. Calling it again replaces the
+  /// earlier setup, and on Android ends a session that is still listening.
   static Future<void> setUp(ACRCloudConfig config) async {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'volume') {
