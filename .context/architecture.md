@@ -16,7 +16,7 @@ Use this as your map before touching code. Start here instead of exploring the r
 
 `ios/`
 - `Classes/` -> Objective-C registrar shim, Swift plugin implementation, and ACRCloud headers.
-- `Libs/` -> bundled `ACRCloudSDK.xcframework`.
+- `Libs/` -> bundled `ACRCloudiOSSDK.xcframework`.
 - `flutter_acrcloud_plugin.podspec` -> CocoaPods package metadata and linked system frameworks.
 
 `example/`
@@ -26,7 +26,7 @@ Use this as your map before touching code. Start here instead of exploring the r
 - `acr_cloud_response_test.dart` -> JSON parsing coverage for music and custom file payloads.
 
 `.github/workflows/`
-- `dart.yml` -> CI workflow that installs dependencies, analyzes, and runs tests on `master`.
+- `dart.yml` -> CI workflow that installs dependencies, analyzes, and runs tests on `master` and `develop`.
 
 `build.yaml`
 - package-wide `json_serializable` builder configuration.
@@ -44,5 +44,5 @@ Use this as your map before touching code. Start here instead of exploring the r
 - `android/src/main/kotlin/com/nrubintech/flutter_acrcloud/FlutterAcrcloudPlugin.kt` -> Android permission flow, recognition start/stop, fingerprint helpers.
 - `ios/Classes/SwiftFlutterAcrcloudPlugin.swift` -> iOS setup, recording lifecycle, and fingerprint helpers.
 - `ios/Classes/FlutterAcrcloudPlugin.m` -> Objective-C bridge that registers the Swift implementation.
-- `android/libs/acrcloud-universal-sdk-1.3.26.jar` -> bundled Android vendor SDK entrypoint.
-- `ios/Libs/ACRCloudSDK.xcframework` -> bundled iOS vendor SDK.
+- `android/libs/acrcloud-universal-sdk-1.3.33.jar` -> bundled Android vendor SDK entrypoint.
+- `ios/Libs/ACRCloudiOSSDK.xcframework` -> bundled iOS vendor SDK.

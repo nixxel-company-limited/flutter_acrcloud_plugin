@@ -9,8 +9,8 @@ Use this file as the dependency and risk map for everything outside the pure Dar
 ### ACRCloud Recognition Service
 - **Purpose:** remote music recognition and fingerprint matching
 - **Dart touchpoints:** `lib/src/flutter_acrcloud_impl.dart`
-- **Android touchpoints:** `android/src/main/kotlin/com/nrubintech/flutter_acrcloud/FlutterAcrcloudPlugin.kt`, `android/libs/acrcloud-universal-sdk-1.3.26.jar`, `android/libs/**/*.so`
-- **iOS touchpoints:** `ios/Classes/SwiftFlutterAcrcloudPlugin.swift`, `ios/Libs/ACRCloudSDK.xcframework`
+- **Android touchpoints:** `android/src/main/kotlin/com/nrubintech/flutter_acrcloud/FlutterAcrcloudPlugin.kt`, `android/libs/acrcloud-universal-sdk-1.3.33.jar`, `android/libs/**/*.so`
+- **iOS touchpoints:** `ios/Classes/SwiftFlutterAcrcloudPlugin.swift`, `ios/Libs/ACRCloudiOSSDK.xcframework`
 - **Inputs:** `accessKey`, `accessSecret`, `host`, PCM bytes, fingerprint bytes
 - **Outputs:** result JSON string, live volume callbacks
 
@@ -32,9 +32,8 @@ Use this file as the dependency and risk map for everything outside the pure Dar
 ### iOS
 - **Plugin class:** `SwiftFlutterAcrcloudPlugin` via Objective-C registrar shim
 - **Runtime frameworks:** `AudioToolbox`, `AVFoundation`, `Security`
-- **Vendored asset:** `ios/Libs/ACRCloudSDK.xcframework`
+- **Vendored asset:** `ios/Libs/ACRCloudiOSSDK.xcframework`
 - **Host-app requirement:** consuming app must define `NSMicrophoneUsageDescription`
-- **Podspec risk:** metadata still shows version `0.0.1`, placeholder homepage, and placeholder author info
 
 ## CI / Release Infrastructure
 - **Workflow:** `.github/workflows/dart.yml`
@@ -44,8 +43,8 @@ Use this file as the dependency and risk map for everything outside the pure Dar
 - **Publish path:** appears manual via pub.dev tooling
 
 ## Package Metadata Surface
-- `pubspec.yaml` -> package version `0.0.4`, homepage, plugin registration
-- `CHANGELOG.md` -> release history through `0.0.4`
+- `pubspec.yaml` -> package version `0.0.5`, homepage, plugin registration
+- `CHANGELOG.md` -> release history through `0.0.5`
 - `ios/flutter_acrcloud_plugin.podspec` -> outdated relative to `pubspec.yaml`
 
 ## Operational Risks
