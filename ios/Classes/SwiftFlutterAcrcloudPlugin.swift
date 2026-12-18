@@ -15,6 +15,9 @@ public class SwiftFlutterAcrcloudPlugin: NSObject, FlutterPlugin {
 
   var isListening = false
 
+  /// Recognising takes about half a second. On the main thread it kept the app from noticing that the phone was locked.
+  private let recognition = DispatchQueue(label: "flutter_acrcloud.recognition", qos: .userInitiated)
+
   init(_ channel: FlutterMethodChannel) {
     self.channel = channel
   }
@@ -77,12 +80,19 @@ public class SwiftFlutterAcrcloudPlugin: NSObject, FlutterPlugin {
         }
 
         let pcmData = Data(flutterPcmData.data)
+        let sampleRate = UInt32(args["sampleRate"] as? Int ?? 8000)
+        let channels = Int16(args["channels"] as? Int ?? 1)
 
-         if let fingerprintData = ACRCloudRecognition.get_fingerprint(pcmData) {
-            result(fingerprintData)
-         } else {
-            result(FlutterError(code: "FINGERPRINT_ERROR", message: "Failed to create fingerprint", details: nil))
-         }
+        recognition.async {
+            let fingerprintData = ACRCloudRecognition.get_fingerprint(pcmData, sampleRate: sampleRate, nChannel: channels)
+            DispatchQueue.main.async {
+                if let fingerprintData = fingerprintData {
+                    result(fingerprintData)
+                } else {
+                    result(FlutterError(code: "FINGERPRINT_ERROR", message: "Failed to create fingerprint", details: nil))
+                }
+            }
+        }
     } else if call.method == "recognizeFingerprint" {
          guard let args = call.arguments as? [String: Any],
               let flutterFingerprintData = args["fingerprint"] as? FlutterStandardTypedData else {
@@ -91,8 +101,13 @@ public class SwiftFlutterAcrcloudPlugin: NSObject, FlutterPlugin {
         }
 
         let fingerprintData = Data(flutterFingerprintData.data)
-        let recResult = self._client!.recognize_fp(fingerprintData)
-        result(recResult)
+        let client = self._client!
+        recognition.async {
+            let recResult = client.recognize_fp(fingerprintData)
+            DispatchQueue.main.async {
+                result(recResult)
+            }
+        }
     }
 
     else {

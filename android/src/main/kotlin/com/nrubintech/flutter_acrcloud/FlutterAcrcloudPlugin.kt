@@ -126,8 +126,15 @@ class FlutterAcrcloudPlugin: FlutterPlugin, MethodCallHandler, PluginRegistry.Re
     config.recorderConfig.rate = 8000
     config.recorderConfig.channels = 1
     config.recorderConfig.isVolumeCallback = true
+    // The SDK otherwise opens the microphone here and keeps it open, to have 3 seconds of sound ready for "listen".
+    config.recorderConfig.reservedRecordBufferMS = 0
     config.protocol = ACRCloudConfig.NetworkProtocol.HTTPS
 
+    if (this::client.isInitialized) {
+      client.release()
+      // A released client sends no result, which is what would end a running "listen".
+      isListening = false
+    }
     client = ACRCloudClient()
     client.initWithConfig(config)
 
