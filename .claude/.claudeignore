@@ -1,0 +1,10 @@
+.dart_tool/
+.pub/
+build/
+coverage/
+.git/
+ios/Pods/
+android/.gradle/
+android/build/
+android/libs/
+ios/Libs/

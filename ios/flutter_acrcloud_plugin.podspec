@@ -4,24 +4,23 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_acrcloud_plugin'
-  s.version          = '0.0.1'
+  s.version          = '0.0.5'
   s.summary          = 'A Flutter plugin for the ACRCloud music recognition API'
   s.description      = <<-DESC
 A Flutter plugin for the ACRCloud music recognition API
                        DESC
-  s.homepage         = 'http://example.com'
+  s.homepage         = 'https://github.com/nixxel-company-limited/flutter_acrcloud_plugin'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = 'Nixxel'
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.public_header_files = 'Classes/**/*.h'
   s.dependency 'Flutter'
-  s.platform = :ios, '8.0'
-  s.vendored_frameworks = 'Libs/ACRCloudSDK.xcframework'
+  s.platform = :ios, '12.0'
+  s.vendored_frameworks = 'Libs/ACRCloudiOSSDK.xcframework'
   s.frameworks = 'AudioToolbox', 'AVFoundation', 'Security'
   s.library = 'stdc++'
 
-  # Flutter.framework does not contain a i386 slice. Only x86_64 simulators are supported.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'VALID_ARCHS[sdk=iphonesimulator*]' => 'x86_64', 'ENABLE_BITCODE' => 'NO' }
+  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'ENABLE_BITCODE' => 'NO' }
   s.swift_version = '5.0'
 end

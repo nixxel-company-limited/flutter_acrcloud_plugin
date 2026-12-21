@@ -1,0 +1,47 @@
+{
+  "version": "2.0",
+  "last_onboard": "2026-04-14T08:57:13Z",
+  "last_update": "2026-04-14T08:57:13Z",
+  "git_commit": "543d6e120cde1d9a1f0ab271925de4965735dda1",
+  "language": "en",
+  "stack": [
+    "flutter",
+    "dart",
+    "json_serializable",
+    "android-kotlin",
+    "ios-swift",
+    "github-actions"
+  ],
+  "platforms": {
+    "web": false,
+    "mobile": {
+      "platform": "flutter-plugin",
+      "variant": "android-ios"
+    },
+    "backend": false
+  },
+  "categories_detected": [
+    "pages-routing",
+    "design-system",
+    "integrations-infra"
+  ],
+  "stack_docs": {
+    "flutter": {
+      "version": "3.35.4",
+      "docs_pulled_at": "2026-04-14T08:57:13Z",
+      "source": "context7"
+    },
+    "json_serializable": {
+      "version": "6.11.1",
+      "docs_pulled_at": "2026-04-14T08:57:13Z",
+      "source": "context7"
+    }
+  },
+  "phases_completed": [
+    "discover",
+    "generate",
+    "audit"
+  ],
+  "interview_done": false,
+  "audit_done": true
+}
